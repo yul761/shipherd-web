@@ -6,7 +6,7 @@ bilingual (EN / 中文) page. No build step: `index.html` plus `assets/`.
 - Language: `?lang=en|zh` wins, then the visitor's last manual choice (localStorage `shipherd-lang`),
   then the browser language (`zh*` → Chinese, anything else → English).
 - No runtime third-party requests: no CDN fonts, analytics or GitHub API. Everything is in `assets/`.
-- The copy follows Shipherd's README and docs on `main`; the footer says which version the page describes (now 4.2).
+- The copy follows Shipherd's README and docs on `main`; the footer says which version the page describes (now 4.4).
 - Deployed on Vercel. DNS: `shipherd` CNAME in Namecheap for statecore.io.
 
 Preview locally: `python3 -m http.server 8765` and open http://localhost:8765/.
@@ -27,7 +27,8 @@ tools/import-media.sh /path/to/shipherd   # reads docs/media from origin/main wi
 ```
 
 Needs `cwebp`, `gif2webp` and `ffmpeg` on `PATH` (`brew install webp ffmpeg`). Look over the new images before
-committing: only the demo names, no real paths or projects. If the recording's timing changes, check that frame 165
-(the reduced-motion still) still shows the Your turn page.
+committing: only the demo names, no real paths or projects. If the recording's timing changes, check that the
+reduced-motion stills (frame 165 in English, 145 in Chinese, set in `tools/import-media.sh`) still show the Your turn
+page with both cards, before the question is answered.
 
 `assets/og.png` is a 1200×630 screenshot of the hero's reduced-motion frame in English.
