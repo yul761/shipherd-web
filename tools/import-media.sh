@@ -22,8 +22,10 @@ for lang in en zh; do
   done
   # Demo animation: lossless animated webp (smaller than lossy for UI captures).
   gif2webp -quiet -min_size "$TMP/demo$sfx.gif" -o "$ASSETS/demo-$lang.webp"
-  # Still frame for prefers-reduced-motion: frame 165 is the Your turn page with its caption.
-  ffmpeg -v error -y -i "$TMP/demo$sfx.gif" -vf "select='eq(n\,165)'" -frames:v 1 "$TMP/still-$lang.png"
+  # Still frame for prefers-reduced-motion: the Your turn page with both cards and its caption, before the
+  # question is answered. The two recordings have different frame counts, so each language has its own frame.
+  frame=165; [ "$lang" = zh ] && frame=145
+  ffmpeg -v error -y -i "$TMP/demo$sfx.gif" -vf "select='eq(n\,$frame)'" -frames:v 1 "$TMP/still-$lang.png"
   cwebp -quiet -q 85 "$TMP/still-$lang.png" -o "$ASSETS/demo-still-$lang.webp"
 done
 echo "Wrote demo, demo-still, epic and your-turn webp (en, zh) to $ASSETS. Look them over before committing."
